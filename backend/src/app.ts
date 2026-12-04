@@ -58,7 +58,7 @@ app.use("/", router);
 
 app.get("/health/network", async (_req, res) => {
   try {
-    const response = await fetch("https://ipinfo.io/json");
+    const response = await fetch("https://api.ipify.org?format=json");
     const data = await response.json();
 
     res.status(200).json(data);
