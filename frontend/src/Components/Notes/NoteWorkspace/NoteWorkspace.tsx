@@ -145,7 +145,7 @@ const NoteWorkspace = () => {
       <input
         ref={fileInputRef}
         type="file"
-        accept=".pdf,.docx,.txt,.md,.png"
+        accept=".pdf,.docx,.txt,.md,.png,.ppt,.pptx"
         className="hidden"
         onChange={handleFileChange}
       />

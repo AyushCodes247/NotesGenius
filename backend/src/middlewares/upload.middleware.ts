@@ -14,7 +14,7 @@ const documentAuthentication: RequestHandler = asyncHandler(
       if (error instanceof multer.MulterError) {
         switch (error.code) {
           case "LIMIT_FILE_SIZE":
-            return next(new AppError("File size must not exceed 4 MB.", 400));
+            return next(new AppError("File size must not exceed 100 MB.", 400));
 
           case "LIMIT_FILE_COUNT":
           case "LIMIT_UNEXPECTED_FILE":

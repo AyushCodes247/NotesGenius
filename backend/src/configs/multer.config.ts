@@ -8,7 +8,7 @@ import { AppError } from "@utils/general.util.js";
 
 const uploadPath = env.UPLOAD_PATHS;
 
-const MAX_UPLOAD_SIZE = 4 * 1024 * 1024;
+const MAX_UPLOAD_SIZE = 100 * 1024 * 1024;
 
 fs.mkdirSync(uploadPath, { recursive: true });
 
@@ -30,6 +30,10 @@ const allowedFiles: Record<string, string[]> = {
   ".docx": [
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ],
+  ".ppt": ["application/vnd.ms-powerpoint"],
+  ".pptx": [
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  ],
   ".txt": ["text/plain"],
   ".md": ["text/markdown", "text/plain", "text/x-markdown"],
   ".png": ["image/png"],
@@ -46,7 +50,10 @@ const fileFilter: multer.Options["fileFilter"] = (
 
   if (!allowedMimeTypes?.includes(file.mimetype)) {
     return cb(
-      new AppError("Only PDF, DOCX, TXT, MD and PNG files are allowed.", 400),
+      new AppError(
+        "Only PDF, DOCX, PPT, PPTX, TXT, MD and PNG files are allowed.",
+        400,
+      ),
     );
   }
 

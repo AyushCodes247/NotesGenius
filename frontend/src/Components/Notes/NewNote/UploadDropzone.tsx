@@ -8,9 +8,17 @@ type UploadDropzoneProps = {
   autoFocus?: boolean;
 };
 
-const MAX_FILE_SIZE = 4 * 1024 * 1024;
+const MAX_FILE_SIZE = 100 * 1024 * 1024;
 
-const ALLOWED_EXTENSIONS = [".pdf", ".docx", ".txt", ".md", ".png"];
+const ALLOWED_EXTENSIONS = [
+  ".pdf",
+  ".docx",
+  ".txt",
+  ".md",
+  ".png",
+  ".ppt",
+  ".pptx",
+];
 
 const UploadDropzone = ({
   file,
@@ -34,7 +42,7 @@ const UploadDropzone = ({
     }
 
     if (selectedFile.size > MAX_FILE_SIZE) {
-      window.alert("File size must be 4 MB or smaller.");
+      window.alert("File size must be 100 MB or smaller.");
       event.target.value = "";
       return;
     }
@@ -43,7 +51,7 @@ const UploadDropzone = ({
 
     if (!ALLOWED_EXTENSIONS.includes(extension)) {
       window.alert(
-        "Unsupported file type. Please upload PDF, DOCX, TXT, MD, or PNG.",
+        "Unsupported file type. Please upload PDF, DOCX, TXT, MD, PNG, PPT, or PPTX.",
       );
       event.target.value = "";
       return;
@@ -87,7 +95,7 @@ const UploadDropzone = ({
         <input
           ref={inputRef}
           type="file"
-          accept=".pdf,.docx,.txt,.md,.png"
+          accept=".pdf,.docx,.txt,.md,.png,.ppt,.pptx"
           className="hidden"
           onChange={handleFileChange}
           disabled={disabled}
@@ -137,11 +145,11 @@ const UploadDropzone = ({
             </p>
 
             <p className="mt-2 text-xs text-[#737373]">
-              PDF, DOCX, TXT, MD, or PNG
+              PDF, DOCX, TXT, MD, PPT, PPTXor PNG
             </p>
 
             <p className="mt-1 text-xs text-[#525252]">
-              Maximum file size: 4 MB
+              Maximum file size: 100 MB
             </p>
           </>
         )}

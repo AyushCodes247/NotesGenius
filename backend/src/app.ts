@@ -56,6 +56,19 @@ app.use(appRateLimit);
 
 app.use("/", router);
 
+app.get("/health/network", async (_req, res) => {
+  try {
+    const response = await fetch("https://ipinfo.io/json");
+    const data = await response.json();
+
+    res.status(200).json(data);
+  } catch {
+    res.status(500).json({
+      message: "Unable to determine outbound IP information.",
+    });
+  }
+});
+
 app.get("*name", (_req: Request, res: Response) => {
   res.sendFile(path.join(publicDir, "index.html"));
 });

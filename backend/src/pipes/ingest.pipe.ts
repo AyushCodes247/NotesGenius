@@ -2,6 +2,7 @@ import { documentVectorTable } from "@schemas/documentVector.schema";
 import db from "@/index.js";
 import { embedText } from "./embedding.pipe.js";
 import { extractedPdfText } from "./pdf.pipe.js";
+import { extractedPowerPointText } from "./powerpoint.pipe.js";
 import logger from "@/utils/logger.util.js";
 
 const SUPPORTED_TEXT_MIME_TYPES = new Set([
@@ -10,6 +11,7 @@ const SUPPORTED_TEXT_MIME_TYPES = new Set([
   "text/plain",
   "text/markdown",
   "text/x-markdown",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 ]);
 
 export async function ingestDocument(
@@ -26,7 +28,11 @@ export async function ingestDocument(
       throw new Error(`Unsupported file type for RAG ingestion: ${mimeType}`);
     }
 
-    const chunks = await extractedPdfText(filePath);
+    const chunks =
+      mimeType ===
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        ? await extractedPowerPointText(filePath)
+        : await extractedPdfText(filePath);
 
     if (chunks.length === 0) {
       throw new Error("No content extracted from document.");
